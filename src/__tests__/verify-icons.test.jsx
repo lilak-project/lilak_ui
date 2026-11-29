@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { ICONS, PICKER_ICONS, searchIcons } from '../icons.jsx'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Icon, { ICONS, PICKER_ICONS, iconText, searchIcons } from '../icons.jsx'
 
 const ADDED = `baby acorn android-logo brackets-angle bug cactus car castle-turret cat chart-scatter code
 discord-logo dog finn-the-human flying-saucer github-logo guitar hand-palm hands-clapping linux-logo
@@ -26,5 +27,11 @@ describe('icon set', () => {
     expect(searchIcons('infant')).toContain('baby')
     expect(searchIcons('ufo')).toContain('flying-saucer')
     expect(searchIcons('')).toEqual(PICKER_ICONS)
+  })
+  it('draws txt: names as letters, not the unknown-icon X', () => {
+    expect(['txt:vg', 'txt:a-b!', 'txt:ABCDE', 'txt:', 'vg'].map(iconText)).toEqual(['VG', 'AB', 'ABCD', '', ''])
+    const rows = (n) => [...renderToStaticMarkup(<Icon name={n} size={19} />).matchAll(/<text[^>]*>([^<]*)</g)].map((m) => m[1])
+    expect(rows('txt:VGA')).toEqual(['VGA'])
+    expect(rows('txt:HVPS')).toEqual(['HV', 'PS'])
   })
 })

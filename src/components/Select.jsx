@@ -12,6 +12,9 @@
  * The list stays where it is in the DOM, so a modal's "clicked outside" check
  * still counts it as inside, and takes its look from the page around it. It is
  * `position: fixed` so an `overflow: hidden` pane or a table row can't clip it.
+ *
+ * More than six to choose from: the open list has a search box at its top
+ * (SEARCH_FROM), what is typed narrows it, ↑ ↓ Enter Esc work from the box.
  */
 import { Children, Fragment, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 
@@ -39,6 +42,8 @@ function paintedBehind(el) {
 }
 
 const tint = (pct) => `color-mix(in srgb, currentColor ${pct}%, transparent)`
+/** From how many options the list opens with a search box. */
+export const SEARCH_FROM = 7
 
 export default function Select({ value, onChange, children, required, name, className = '', style, ...rest }) {
   const [open, setOpen] = useState(false)
@@ -46,10 +51,16 @@ export default function Select({ value, onChange, children, required, name, clas
   const btn = useRef(null)
   const menu = useRef(null)
   const typed = useRef({ s: '', t: 0 })
+  const box = useRef(null)
   const listId = useId()
+  const [q, setQ] = useState('')
 
   const rows = readOptions(children)
-  const can = (i) => !!rows[i] && !rows[i].header && !rows[i].disabled
+  const searchable = rows.filter((r) => !r.header).length >= SEARCH_FROM
+  // What is in sight: every row, or — something typed — the options that have it.
+  const need = q.trim().toLowerCase()
+  const vis = rows.map((_, i) => i).filter((i) => !need || (!rows[i].header && rows[i].label.toLowerCase().includes(need)))
+  const can = (i) => !!rows[i] && !rows[i].header && !rows[i].disabled && vis.includes(i)
   const cur = String(value ?? '')
   const found = rows.findIndex((r) => !r.header && r.value === cur)
   // A value with no option shows the first one, as a <select> does.
@@ -58,21 +69,40 @@ export default function Select({ value, onChange, children, required, name, clas
   const toggle = () => {
     if (open) return setOpen(false)
     btn.current.focus({ preventScroll: true })
+    setQ('')
     setAt(shown)
     setOpen(true)
   }
   const choose = (i) => {
     setOpen(false)
+    if (searchable) btn.current?.focus({ preventScroll: true })
     if (rows[i].value === cur) return
     const target = { value: rows[i].value, name }
     onChange?.({ target, currentTarget: target })
   }
+  const row = (i) => (typeof document === 'undefined' ? null : document.getElementById(`${listId}-${i}`))
   const go = (i) => {
     setAt(i)
-    menu.current?.children[i]?.scrollIntoView?.({ block: 'nearest' })
+    row(i)?.scrollIntoView?.({ block: 'nearest' })
   }
   const step = (from, d) => {
     for (let i = from + d; i >= 0 && i < rows.length; i += d) if (can(i)) return go(i)
+  }
+  // The search box's keys: moving and picking go to the list, the rest is typing.
+  const onBoxKey = (e) => {
+    e.stopPropagation()
+    e.nativeEvent.stopPropagation()
+    if (e.key === 'ArrowDown') { e.preventDefault(); step(can(at) ? at : -1, 1) }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); step(can(at) ? at : rows.length, -1) }
+    else if (e.key === 'Enter') { e.preventDefault(); if (can(at)) choose(at) }
+    else if (e.key === 'Escape') { e.preventDefault(); setOpen(false); btn.current?.focus({ preventScroll: true }) }
+    else if (e.key === 'Tab') setOpen(false)
+  }
+  const typing = (v) => {
+    setQ(v)
+    const n = v.trim().toLowerCase()
+    const first = rows.findIndex((r) => !r.header && !r.disabled && (!n || r.label.toLowerCase().includes(n)))
+    setAt(first)
   }
 
   const onKey = (e) => {
@@ -122,7 +152,8 @@ export default function Select({ value, onChange, children, required, name, clas
     m.style.maxHeight = `${Math.max(120, (up ? r.top : below) - 8)}px`
     m.style.left = `${Math.max(4, Math.min(r.left, window.innerWidth - m.offsetWidth - 4)) - zero.left}px`
     m.style.top = `${(up ? r.top - m.offsetHeight : r.bottom) - zero.top}px`
-    m.children[shown]?.scrollIntoView?.({ block: 'nearest' })
+    row(shown)?.scrollIntoView?.({ block: 'nearest' })
+    if (searchable) box.current?.focus({ preventScroll: true })
   }, [open])
 
   useEffect(() => {
@@ -170,9 +201,16 @@ export default function Select({ value, onChange, children, required, name, clas
           // A row or a draggable under the field should not hear about the list,
           // and a <label> around it should not re-open it.
           onPointerDown={(e) => e.stopPropagation()}
-          onMouseDown={(e) => { e.preventDefault(); e.stopPropagation() }}
-          onClick={(e) => { e.preventDefault(); e.stopPropagation() }}>
-          {rows.map((r, i) => (r.header != null ? (
+          onMouseDown={(e) => { if (e.target !== box.current) e.preventDefault(); e.stopPropagation() }}
+          onClick={(e) => { if (e.target !== box.current) e.preventDefault(); e.stopPropagation() }}>
+          {searchable && (
+            <input ref={box} className="lk-select-find" value={q} onChange={(e) => typing(e.target.value)} onKeyDown={onBoxKey}
+              placeholder="⌕" aria-label="search" aria-controls={listId}
+              style={{ position: 'sticky', top: 0, zIndex: 1, margin: 0, padding: '3px 8px', border: 0,
+                borderBottom: `1px solid ${tint(25)}`, background: 'inherit', color: 'inherit', font: 'inherit', outline: 'none' }} />
+          )}
+          {vis.length === 0 && <span style={{ padding: '3px 8px', opacity: 0.6 }}>—</span>}
+          {vis.map((i) => [rows[i], i]).map(([r, i]) => (r.header != null ? (
             <span key={i} role="presentation" style={{ padding: '4px 8px 2px', opacity: 0.6, fontSize: '.85em' }}>{r.header}</span>
           ) : (
             <span key={i} id={`${listId}-${i}`} role="option" aria-selected={i === found} aria-disabled={r.disabled || undefined}

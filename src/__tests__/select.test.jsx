@@ -62,4 +62,24 @@ describe('Select', () => {
     fire(document.body, 'pointerdown')
     expect(list()).toBeNull()
   })
+
+  it('opens with a search box over more than six, and what is typed narrows it', () => {
+    const onPick = vi.fn()
+    const many = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf']
+    render(<Select name="m" value="Alpha" onChange={(e) => onPick(e.target)}>{many.map((n) => <option key={n} value={n}>{n}</option>)}</Select>)
+    open()
+    const box = q('.lk-select-find')
+    expect(box).not.toBeNull()
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
+    act(() => { set.call(box, 'ol'); box.dispatchEvent(new Event('input', { bubbles: true })) })
+    expect([...document.querySelectorAll('[role=option]')].map((o) => o.textContent)).toEqual(['Golf'])
+    fire(box, 'keydown', { key: 'Enter' })
+    expect(onPick).toHaveBeenCalledWith({ value: 'Golf', name: 'm' })
+  })
+
+  it('six or fewer: no search box', () => {
+    render(<Field onPick={vi.fn()} />)
+    open()
+    expect(q('.lk-select-find')).toBeNull()
+  })
 })

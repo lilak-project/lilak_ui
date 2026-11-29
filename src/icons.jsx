@@ -272,7 +272,50 @@ const LilakMark = fillIcon('112 126 796 606', (
 ICONS.lilak = LilakMark
 ICONS['라일락'] = LilakMark
 
+/** `txt:AB` → the text a letter icon shows (A–Z, 0–9, 1–4 of them), else "". */
+export const iconText = (name) => (typeof name === 'string' && name.startsWith('txt:')
+  ? name.slice(4).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) : '')
+
+// IBM Plex Sans 700 (the kit's own sans, so every device draws the same), per 1000 em,
+// measured in a browser: cap height, and each capital's advance (digits are all 600).
+const CAP = 0.698
+const ADV = { A: 685, B: 667, C: 651, D: 697, E: 607, F: 585, G: 719, H: 724, I: 432, J: 559, K: 696, L: 530, M: 819,
+  N: 724, O: 714, P: 656, Q: 714, R: 674, S: 624, T: 584, U: 694, V: 650, W: 973, X: 673, Y: 649, Z: 607 }
+const width = (t) => [...t].reduce((n, ch) => n + (ADV[ch] || 600), 0) / 1000   // in em
+// 4 letters sit as 2×2 in a smaller box than 1–3 do, so the block keeps a margin.
+const BOX4 = 78, GAP4 = 8
+
+/**
+ * A letter icon in a size×size box.
+ * 1–3 letters: one row in the font's own proportions, as wide as the box, centred
+ * vertically (capped so a lone narrow letter is no taller than the box).
+ * 4: 2×2, each row stretched to a BOX4-wide block centred in the box.
+ */
+function TextIcon({ text, size, color, style, ...rest }) {
+  const font = { fontWeight: 700, fontFamily: "'IBM Plex Sans', var(--font-sans, sans-serif)" }
+  let rows
+  if (text.length === 4) {
+    const h = (BOX4 - GAP4) / 2, x = (100 - BOX4) / 2
+    rows = [text.slice(0, 2), text.slice(2)].map((r, i) => ({ r, x, w: BOX4, y: x + h * (i + 1) + GAP4 * i, fs: h / CAP }))
+  } else {
+    const fs = Math.min(100 / width(text), 100 / CAP)
+    const w = fs * width(text)
+    rows = [{ r: text, x: (100 - w) / 2, w, y: 50 + (fs * CAP) / 2, fs }]
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" fill={color} aria-label={text} role="img"
+      style={{ flex: 'none', ...style }} {...rest}>
+      {rows.map(({ r, x, w, y, fs }, i) => (
+        // textLength pins the width even if another font stands in for Plex.
+        <text key={i} x={x} y={y} textLength={w} lengthAdjust="spacingAndGlyphs" fontSize={fs} {...font}>{r}</text>
+      ))}
+    </svg>
+  )
+}
+
 export default function Icon({ name, size = 16, weight = 'regular', color = 'currentColor', ...rest }) {
+  const text = iconText(name)
+  if (text) return <TextIcon text={text} size={size} color={color} {...rest} />
   const C = ICONS[name] || X
   return <C size={size} weight={weight} color={color} {...rest} />
 }

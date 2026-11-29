@@ -15,6 +15,7 @@ import { TOKENS, THEMES } from './tokens.js'
 // The fonts themselves and the --font-* / --fs-* variables: kept in the kit,
 // so any app that imports it renders in the same type without a CDN.
 import '../fonts/fonts.css'
+import './controls.css'     // the one checkbox (see the file)
 
 const STYLE_ID = 'lilak-ui-theme-vars'
 const FONT_ID = 'lilak-ui-fonts'

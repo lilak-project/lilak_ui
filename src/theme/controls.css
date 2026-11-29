@@ -1,0 +1,39 @@
+/* One checkbox for every kit page (portal, DOCK services, and under RACK/NEON):
+   a 15px square box with a 1px edge, no rounded corner; checked = the look's accent with a white tick.
+   It stays a native <input>, so labels, Tab focus and keyboard work as before.
+
+   The shape is !important on purpose: services style `.row input { width; border; … }`
+   for their text fields, and those rules also caught the checkboxes in the same row.
+   Colours come from variables, so a look recolours it without touching the shape:
+     --check-on    checked fill and focus ring   (DOCK: --dock-btn-primary-bg)
+     --check-mark  the tick                      (DOCK: --dock-btn-primary-text)
+     --check-edge  unchecked border              (DOCK: --dock-border-strong)
+     --check-bg    unchecked fill                (DOCK: --dock-input-bg)
+   Mantine draws its own checkbox on a real input (an svg tick, NEON's hatched
+   disabled fill), so its inputs are left alone. */
+input[type="checkbox"]:not(.mantine-Checkbox-input) {
+  appearance: none !important; -webkit-appearance: none !important; flex: none !important; margin: 0;
+  width: 15px !important; height: 15px !important; min-width: 0 !important; padding: 0 !important;
+  border-radius: 0 !important; cursor: pointer;
+  border: 1px solid var(--check-edge, var(--dock-border-strong)) !important;
+  background: var(--check-bg, var(--dock-input-bg)) !important;
+  display: inline-grid !important; place-content: center; vertical-align: middle;
+}
+input[type="checkbox"]:not(.mantine-Checkbox-input)::after {
+  content: ""; width: 7px; height: 3.5px; margin-top: -2px;
+  border: solid var(--check-mark, var(--dock-btn-primary-text)); border-width: 0 0 1.5px 1.5px;
+  transform: rotate(-45deg); visibility: hidden;
+}
+input[type="checkbox"]:not(.mantine-Checkbox-input):checked {
+  background: var(--check-on, var(--dock-btn-primary-bg)) !important;
+  border-color: var(--check-on, var(--dock-btn-primary-bg)) !important;
+}
+input[type="checkbox"]:not(.mantine-Checkbox-input):checked::after { visibility: visible; }
+/* Half-chosen (`el.indeterminate`, set from script: some rows picked, a filter value left out):
+   the empty box with a bar across in the accent. */
+input[type="checkbox"]:not(.mantine-Checkbox-input):indeterminate::after {
+  visibility: visible; width: 7px; height: 0; margin: 0; transform: none;
+  border: solid var(--check-on, var(--dock-btn-primary-bg)); border-width: 0 0 1.5px;
+}
+input[type="checkbox"]:not(.mantine-Checkbox-input):focus-visible { outline: 2px solid var(--check-on, var(--dock-btn-primary-bg)); outline-offset: 2px; }
+input[type="checkbox"]:not(.mantine-Checkbox-input):disabled { opacity: .45; cursor: default; }
