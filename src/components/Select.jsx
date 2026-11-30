@@ -15,6 +15,7 @@
  *
  * More than six to choose from: the open list has a search box at its top
  * (SEARCH_FROM), what is typed narrows it, ↑ ↓ Enter Esc work from the box.
+ * `search` asks for the box however few there are (a list that will grow, picked by name).
  */
 import { Children, Fragment, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 
@@ -45,7 +46,7 @@ const tint = (pct) => `color-mix(in srgb, currentColor ${pct}%, transparent)`
 /** From how many options the list opens with a search box. */
 export const SEARCH_FROM = 7
 
-export default function Select({ value, onChange, children, required, name, className = '', style, ...rest }) {
+export default function Select({ value, onChange, children, required, name, className = '', style, search, ...rest }) {
   const [open, setOpen] = useState(false)
   const [at, setAt] = useState(-1)
   const btn = useRef(null)
@@ -56,7 +57,7 @@ export default function Select({ value, onChange, children, required, name, clas
   const [q, setQ] = useState('')
 
   const rows = readOptions(children)
-  const searchable = rows.filter((r) => !r.header).length >= SEARCH_FROM
+  const searchable = search ?? rows.filter((r) => !r.header).length >= SEARCH_FROM
   // What is in sight: every row, or — something typed — the options that have it.
   const need = q.trim().toLowerCase()
   const vis = rows.map((_, i) => i).filter((i) => !need || (!rows[i].header && rows[i].label.toLowerCase().includes(need)))

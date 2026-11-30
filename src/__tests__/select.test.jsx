@@ -77,6 +77,13 @@ describe('Select', () => {
     expect(onPick).toHaveBeenCalledWith({ value: 'Golf', name: 'm' })
   })
 
+  it('search: the box however few there are, typed into at once', () => {
+    render(<Select value="a" search onChange={() => {}}><option value="a">A</option><option value="b">B</option></Select>)
+    open()
+    expect(q('.lk-select-find')).not.toBeNull()
+    expect(document.activeElement).toBe(q('.lk-select-find'))
+  })
+
   it('six or fewer: no search box', () => {
     render(<Field onPick={vi.fn()} />)
     open()
