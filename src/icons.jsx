@@ -120,7 +120,7 @@ export const randomProjectIcon = () => PROJECT_ICONS[Math.floor(Math.random() * 
 // would bloat the bundle). Each is added to the ICONS map under its kebab name, so
 // a service can store any of these and the kit renders it (incl. duotone).
 import {
-  Acorn, Airplane, Alarm, Alien, AndroidLogo, Aperture, AppWindow, Archive, ArrowFatRight, Atom,
+  Acorn, Airplane, Alarm, Alien, AndroidLogo, Aperture, AppWindow, Archive, ArrowFatRight, ArrowSquareRight, ArrowsLeftRight, Atom, DotsNine, ListChecks, PlugCharging, WaveSine, ArrowCounterClockwise, ClockCounterClockwise,
   Baby, Backpack, Bag, Balloon, Bank, Barcode, Bathtub, Bed, Bicycle, Binary, Binoculars, Bird,
   Boat, Bomb, Bone, Book, BookOpen, Books, BowlFood, BracketsAngle, Brain, Bridge, Briefcase,
   Broadcast, Broom, Bug, Buildings, Bus, Butterfly, Cactus, Cake, Calculator, Campfire, Car,
@@ -146,7 +146,7 @@ import {
 } from '@phosphor-icons/react'
 
 const _EXTRA = {
-  Acorn, Airplane, Alarm, Alien, AndroidLogo, Aperture, AppWindow, Archive, ArrowFatRight, Atom,
+  Acorn, Airplane, Alarm, Alien, AndroidLogo, Aperture, AppWindow, Archive, ArrowFatRight, ArrowSquareRight, ArrowsLeftRight, Atom, DotsNine, ListChecks, PlugCharging, WaveSine, ArrowCounterClockwise, ClockCounterClockwise,
   Baby, Backpack, Bag, Balloon, Bank, Barcode, Bathtub, Bed, Bicycle, Binary, Binoculars, Bird,
   Boat, Bomb, Bone, Book, BookOpen, Books, BowlFood, BracketsAngle, Brain, Bridge, Briefcase,
   Broadcast, Broom, Bug, Buildings, Bus, Butterfly, Cactus, Cake, Calculator, Campfire, Car,
