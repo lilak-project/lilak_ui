@@ -29,6 +29,7 @@ import {
   ToggleLeft, ToggleRight,
   Cheers, File as FileIcon, BeerStein,
   Star,
+  AlignLeft, SquareHalf, RectangleDashed, ArrowClockwise, GearSix, Tabs,
 } from '@phosphor-icons/react'
 
 const WEIGHTS = ['thin', 'light', 'regular', 'bold', 'fill', 'duotone']
@@ -66,6 +67,8 @@ export function customIcon(weights, name = 'CustomIcon') {
 export const ICONS = {
   bell: Bell, 'bell-active': BellRinging,
   close: X, x: X,
+  // the rack title bar and editor strips (racklist bar.jsx, panes.jsx), by their Phosphor names
+  'align-left': AlignLeft, 'square-half': SquareHalf, 'rectangle-dashed': RectangleDashed, 'arrow-clockwise': ArrowClockwise, 'eye-slash': EyeSlash, 'gear-six': GearSix, tabs: Tabs,
   search: MagnifyingGlass, tag: Hash, hash: Hash,
   command: Command, terminal: Terminal, system: Terminal,
   settings: Gear, gear: Gear,
@@ -271,6 +274,30 @@ const LilakMark = fillIcon('112 126 796 606', (
 // Tag it under both names so <Icon name="lilak"/> and <Icon name="라일락"/> work.
 ICONS.lilak = LilakMark
 ICONS['라일락'] = LilakMark
+
+/** Phosphor's "cards" with an × in the front card: close every tab (the rack title bar
+ *  and an editor column's strip). The cards' outline is Phosphor's own; the × is drawn
+ *  at its stroke weight (16) in the front card's middle. */
+const CardsX = customIcon({
+  regular: <>
+    <path d="M184,72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V88A16,16,0,0,0,184,72Zm0,128H40V88H184V200ZM232,56V176a8,8,0,0,1-16,0V56H64a8,8,0,0,1,0-16H216A16,16,0,0,1,232,56Z" />
+    <path d="M88,120l48,48M136,120,88,168" fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" />
+  </>,
+}, 'CardsX')
+ICONS['cards-x'] = CardsX
+
+/** Phosphor's "tabs", drawn half again as tall (its own is a flat strip that reads poorly at
+ *  bar size) at its stroke weight, 16: the rack title bar's "every tab" button. `tabs-x`: the
+ *  same with an × in the front tab — close every open tab. */
+const TALL_TABS = 'M8,200H248M18,200,42,56h76l24,144M156,56h14l24,144M204,56h14l24,144'
+const TabsTall = customIcon({
+  regular: <path d={TALL_TABS} fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />,
+}, 'TabsTall')
+const TabsX = customIcon({
+  regular: <path d={`${TALL_TABS}M62,110l36,36M98,110l-36,36`} fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />,
+}, 'TabsX')
+ICONS['tabs-tall'] = TabsTall
+ICONS['tabs-x'] = TabsX
 
 /** `txt:AB` → the text a letter icon shows (A–Z, 0–9, 1–4 of them), else "". */
 export const iconText = (name) => (typeof name === 'string' && name.startsWith('txt:')
