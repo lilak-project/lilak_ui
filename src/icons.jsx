@@ -29,7 +29,7 @@ import {
   ToggleLeft, ToggleRight,
   Cheers, File as FileIcon, BeerStein,
   Star,
-  AlignLeft, SquareHalf, RectangleDashed, ArrowClockwise, GearSix, Tabs,
+  AlignLeft, SquareHalf, RectangleDashed, ArrowClockwise, GearSix, Tabs, Rows,
 } from '@phosphor-icons/react'
 
 const WEIGHTS = ['thin', 'light', 'regular', 'bold', 'fill', 'duotone']
@@ -68,7 +68,7 @@ export const ICONS = {
   bell: Bell, 'bell-active': BellRinging,
   close: X, x: X,
   // the rack title bar and editor strips (racklist bar.jsx, panes.jsx), by their Phosphor names
-  'align-left': AlignLeft, 'square-half': SquareHalf, 'rectangle-dashed': RectangleDashed, 'arrow-clockwise': ArrowClockwise, 'eye-slash': EyeSlash, 'gear-six': GearSix, tabs: Tabs,
+  'align-left': AlignLeft, 'square-half': SquareHalf, 'rectangle-dashed': RectangleDashed, 'arrow-clockwise': ArrowClockwise, 'eye-slash': EyeSlash, 'gear-six': GearSix, tabs: Tabs, rows: Rows,
   search: MagnifyingGlass, tag: Hash, hash: Hash,
   command: Command, terminal: Terminal, system: Terminal,
   settings: Gear, gear: Gear,
