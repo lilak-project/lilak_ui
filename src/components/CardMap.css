@@ -1,0 +1,28 @@
+/* CardMap: lilak_flow's FlowMap card (bar, title row, value row, dotted lines) in DOCK's colours and corners. */
+.cm-box { position: relative; display: grid; column-gap: 40px; padding: 4px 12px 12px; }
+.cm-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.cm-lines path { fill: none; stroke: var(--dock-border-strong); stroke-width: 1; }
+.cm-lines path.dashed { stroke-dasharray: 3 3; }
+.cm-lines path.warn { stroke: var(--dock-warning-text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.cm-lines path.bad { stroke: var(--dock-danger-text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.cm-box.focused .cm-lines path { opacity: .2; }
+.cm-box.focused .cm-lines path.on { opacity: 1; stroke-width: 2; }
+.cm-box.focused .cm-lines path.on:not(.warn):not(.bad) { stroke: var(--dock-border-focus); }
+.cm-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cm-head { display: flex; align-items: center; gap: 6px; height: 22px; font-size: var(--fs-small); color: var(--dock-text-secondary); }
+.cm-head > i { width: 10px; height: 4px; border-radius: 2px; }
+.cm-card { position: relative; z-index: 1; min-width: 0; overflow: hidden; cursor: pointer; background: var(--dock-surface-2); color: var(--dock-text-primary);
+  border: 1px solid var(--dock-border-default); border-radius: var(--radius-lg, 8px); box-shadow: inset 4px 0 0 var(--cm-kind);
+  padding: 5px 10px 5px 14px; --cm-kind: var(--cm-col, var(--dock-text-muted)); }
+.cm-card:hover { border-color: var(--dock-border-strong); }
+.cm-card:focus-visible { outline: 2px solid var(--dock-border-focus); outline-offset: 1px; }
+.cm-row { height: 18px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-title { font-weight: 500; }
+.cm-value { font-size: var(--fs-small); color: var(--dock-text-secondary); }
+.cm-card.warn { --cm-kind: var(--dock-warning-text); background: var(--dock-warning-bg); border-color: var(--dock-warning-text); }
+.cm-card.warn .cm-value { color: var(--dock-warning-text); }
+.cm-card.bad { --cm-kind: var(--dock-danger-text); background: var(--dock-danger-bg); border-color: var(--dock-danger-text); }
+.cm-card.bad .cm-value { color: var(--dock-danger-text); }
+.cm-box.focused .cm-card:not(.on) { opacity: .45; }
+.cm-card.picked { border: 2px solid var(--dock-border-focus); padding: 4px 9px 4px 13px; }
+@media (max-width: 640px) { .cm-box { column-gap: 16px; padding: 4px; } .cm-card { padding: 4px 6px 4px 10px; } }
