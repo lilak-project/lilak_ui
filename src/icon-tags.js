@@ -100,6 +100,8 @@ export const ICON_TAGS = {
   ear: ["hearing","audio","sound","media","system"],
   egg: ["chicken","food","meal","baby","hatch","commerce","nature"],
   envelope: ["mail","email","send","sent","message","post","letter","communications"],
+  "envelope-open": ["mail","email","read","opened","message","letter","communications"],
+  mailbox: ["mail","email","post","letter","inbox","messages","communications"],
   eraser: ["write","writing","editing","undo","deleted","design","editor"],
   eye: ["visible","hidden","show","hide","visibility","view","design","editor"],
   factory: ["industry","manufacture","buildings","places","locations","commerce","maps & travel"],

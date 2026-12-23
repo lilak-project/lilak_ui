@@ -30,6 +30,7 @@ import {
   Cheers, File as FileIcon, BeerStein,
   Star,
   AlignLeft, SquareHalf, RectangleDashed, ArrowClockwise, GearSix, Tabs, Rows,
+  NumberFive, NumberSix, NumberSeven, NumberEight, NumberNine,
 } from '@phosphor-icons/react'
 
 const WEIGHTS = ['thin', 'light', 'regular', 'bold', 'fill', 'duotone']
@@ -130,12 +131,12 @@ import {
   Cardholder, Carrot, CastleTurret, Cat, ChartPie, ChartScatter, ChatCircle, Circle, Clipboard,
   Clock, Cloud, Club, Code, Coffee, Coins, Compass, Confetti, Cookie, CreditCard, Crop, Crown,
   Cube, Database, Desktop, Detective, Diamond, Disc, DiscordLogo, Dog, Door, Drop, Ear, Egg,
-  Envelope, Eraser, Factory, Faders, Feather, File, FileText, Fingerprint, FinnTheHuman, Fire,
+  Envelope, EnvelopeOpen, Eraser, Factory, Faders, Feather, File, FileText, Fingerprint, FinnTheHuman, Fire,
   FirstAid, Fish, Flag, Flashlight, FlowerLotus, FlyingSaucer, ForkKnife, GameController, Gavel,
   Ghost, Gift, GitBranch, GithubLogo, Globe, GraduationCap, Guitar, Hammer, Hand, HandPalm,
   Handbag, HandsClapping, Handshake, HardDrive, Headphones, Heart, Heartbeat, Horse, Hourglass,
   IceCream, IntersectSquare, Keyboard, Ladder, Lamp, Laptop, Leaf, LegoSmiley, Lifebuoy,
-  Lightning, LinkSimple, LinuxLogo, Lock, MagicWand, MapPin, Martini, MaskHappy, Medal, Megaphone,
+  Lightning, LinkSimple, LinuxLogo, Lock, MagicWand, Mailbox, MapPin, Martini, MaskHappy, Medal, Megaphone,
   Microphone, Money, Monitor, Mountains, MusicNote, Newspaper, Notepad, NuclearPlant, NumberFour,
   NumberOne, NumberThree, NumberTwo, NumberZero, PaintBrush, PaintBucket, Parachute, Path, Pause,
   PawPrint, Pen, PencilLine, Percent, Person, PersonArmsSpread, Phone, PiggyBank, Pill, Pizza,
@@ -156,12 +157,12 @@ const _EXTRA = {
   Cardholder, Carrot, CastleTurret, Cat, ChartPie, ChartScatter, ChatCircle, Circle, Clipboard,
   Clock, Cloud, Club, Code, Coffee, Coins, Compass, Confetti, Cookie, CreditCard, Crop, Crown,
   Cube, Database, Desktop, Detective, Diamond, Disc, DiscordLogo, Dog, Door, Drop, Ear, Egg,
-  Envelope, Eraser, Eye, Factory, Faders, Feather, File, FileText, Fingerprint, FinnTheHuman,
+  Envelope, EnvelopeOpen, Eraser, Eye, Factory, Faders, Feather, File, FileText, Fingerprint, FinnTheHuman,
   Fire, FirstAid, Fish, Flag, Flashlight, FlowerLotus, FlyingSaucer, ForkKnife, GameController,
   Gavel, Ghost, Gift, GitBranch, GithubLogo, Globe, GraduationCap, Guitar, Hammer, Hand, HandPalm,
   Handbag, HandsClapping, Handshake, HardDrive, Headphones, Heart, Heartbeat, Horse, Hourglass,
   IceCream, IntersectSquare, Keyboard, Ladder, Lamp, Laptop, Leaf, LegoSmiley, Lifebuoy,
-  Lightning, LinkSimple, LinuxLogo, Lock, MagicWand, MapPin, Martini, MaskHappy, Medal, Megaphone,
+  Lightning, LinkSimple, LinuxLogo, Lock, MagicWand, Mailbox, MapPin, Martini, MaskHappy, Medal, Megaphone,
   Microphone, Money, Monitor, Moon, Mountains, MusicNote, Newspaper, Notepad, NuclearPlant,
   NumberFour, NumberOne, NumberThree, NumberTwo, NumberZero, PaintBrush, PaintBucket, Parachute,
   Path, Pause, PawPrint, Pen, PencilLine, Percent, Person, PersonArmsSpread, Phone, PiggyBank,
@@ -340,7 +341,17 @@ function TextIcon({ text, size, color, style, ...rest }) {
   )
 }
 
+/** `box:7` → a page number (a webpages page's card, whose plate is the square around it): Phosphor's
+ *  bold number-*, drawn a little closer; from 10 up, which Phosphor does not have, letter-icon digits. */
+export const iconBox = (name) => (typeof name === 'string' && name.startsWith('box:')
+  ? name.slice(4).replace(/[^0-9]/g, '').slice(0, 3) : '')
+const NUMBERS = [NumberZero, NumberOne, NumberTwo, NumberThree, NumberFour, NumberFive, NumberSix, NumberSeven, NumberEight, NumberNine]
+
 export default function Icon({ name, size = 16, weight = 'regular', color = 'currentColor', ...rest }) {
+  const box = iconBox(name)
+  const One = box.length === 1 && NUMBERS[box]
+  if (One) return <One size={size} weight="bold" color={color} viewBox="28 28 200 200" {...rest} />
+  if (box) return <TextIcon text={box} size={size} color={color} {...rest} />
   const text = iconText(name)
   if (text) return <TextIcon text={text} size={size} color={color} {...rest} />
   const C = ICONS[name] || X

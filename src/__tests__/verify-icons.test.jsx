@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { NumberOne } from '@phosphor-icons/react'
 import Icon, { ICONS, PICKER_ICONS, iconText, searchIcons } from '../icons.jsx'
 
 const ADDED = `baby acorn android-logo brackets-angle bug cactus car castle-turret cat chart-scatter code
@@ -33,5 +34,11 @@ describe('icon set', () => {
     const rows = (n) => [...renderToStaticMarkup(<Icon name={n} size={19} />).matchAll(/<text[^>]*>([^<]*)</g)].map((m) => m[1])
     expect(rows('txt:VGA')).toEqual(['VGA'])
     expect(rows('txt:HVPS')).toEqual(['HV', 'PS'])
+  })
+  it('draws box: numbers as Phosphor numbers, and past 9 as letter-icon digits', () => {
+    const svg = (n) => renderToStaticMarkup(<Icon name={n} size={19} />)
+    expect(svg('box:1')).toBe(renderToStaticMarkup(<NumberOne size={19} weight="bold" color="currentColor" viewBox="28 28 200 200" />))
+    expect(svg('box:1')).toContain('viewBox="28 28 200 200"')
+    expect(svg('box:12')).toBe(svg('txt:12'))
   })
 })
