@@ -15,45 +15,32 @@
  * where HexAvatar was. Unknown/legacy icon keys fall back to a stable per-seed
  * pick, so pre-existing users still get a consistent avatar.
  */
-import {
-  Flask, Atom, Planet, Rocket, Star, Heart, Moon, Sun, Lightning, Fire,
-  Leaf, Tree, Flower, FlowerLotus, Butterfly, Bird, Cat, Dog, Fish, Ghost,
-  Robot, Brain, Eye, Crown, Diamond, Gift, Cube, Compass, Snowflake,
-  Cloud, Drop, Mountains, Cactus, Bug, PawPrint, MagicWand, Sparkle,
-  // extended set
-  Baseball, Basketball, Bicycle, Boat, Cake, Coffee, Feather,
-  GameController, Hamburger, Hexagon, IceCream, Key, Lightbulb, MusicNotes,
-  Pizza, Rainbow, Shield, ShootingStar, Smiley, SoccerBall, Spade, Sword,
-  Trophy, Wrench, YinYang, Crosshair, Bone, Alien,
-  FinnTheHuman, Aperture, BowlFood, FlyingSaucer, Guitar, HandEye, HandPeace,
-  PuzzlePiece, Shrimp, UserCircle, Yarn, Confetti, Headphones, Martini, Popcorn,
-} from '@phosphor-icons/react'
 // Unify the pool: an avatar glyph is resolved from the SAME icon set the service
 // picker uses (kit ICONS / PICKER_ICONS). AVATAR_ICON_MAP below stays only as a
 // fallback for legacy profile_shape values not in ICONS.
-import { ICONS, PICKER_ICONS } from '../icons.jsx'
+import { ICONS, PICKER_ICONS, laterIcon, _kebab } from '../icons.jsx'
 
 /** Curated set of Phosphor icons that read well as small avatars (80). */
-export const AVATAR_ICON_MAP = {
-  flask: Flask, atom: Atom, planet: Planet, rocket: Rocket, star: Star,
-  heart: Heart, moon: Moon, sun: Sun, lightning: Lightning, fire: Fire,
-  leaf: Leaf, tree: Tree, flower: Flower, lotus: FlowerLotus, butterfly: Butterfly,
-  bird: Bird, cat: Cat, dog: Dog, fish: Fish, ghost: Ghost,
-  robot: Robot, brain: Brain, eye: Eye, crown: Crown, diamond: Diamond,
-  gift: Gift, cube: Cube, compass: Compass, snowflake: Snowflake,
-  cloud: Cloud, drop: Drop, mountains: Mountains, cactus: Cactus, bug: Bug,
-  paw: PawPrint, wand: MagicWand, sparkle: Sparkle,
+export const AVATAR_ICON_MAP = Object.fromEntries(Object.entries({
+  flask: 'Flask', atom: 'Atom', planet: 'Planet', rocket: 'Rocket', star: 'Star',
+  heart: 'Heart', moon: 'Moon', sun: 'Sun', lightning: 'Lightning', fire: 'Fire',
+  leaf: 'Leaf', tree: 'Tree', flower: 'Flower', lotus: 'FlowerLotus', butterfly: 'Butterfly',
+  bird: 'Bird', cat: 'Cat', dog: 'Dog', fish: 'Fish', ghost: 'Ghost',
+  robot: 'Robot', brain: 'Brain', eye: 'Eye', crown: 'Crown', diamond: 'Diamond',
+  gift: 'Gift', cube: 'Cube', compass: 'Compass', snowflake: 'Snowflake',
+  cloud: 'Cloud', drop: 'Drop', mountains: 'Mountains', cactus: 'Cactus', bug: 'Bug',
+  paw: 'PawPrint', wand: 'MagicWand', sparkle: 'Sparkle',
   // extended set
-  baseball: Baseball, basketball: Basketball, bicycle: Bicycle,
-  boat: Boat, cake: Cake, coffee: Coffee, feather: Feather, gamepad: GameController,
-  burger: Hamburger, hexagon: Hexagon, icecream: IceCream, key: Key, bulb: Lightbulb,
-  music: MusicNotes, pizza: Pizza, rainbow: Rainbow, shield: Shield, shootingstar: ShootingStar,
-  smiley: Smiley, soccer: SoccerBall, spade: Spade, sword: Sword,
-  trophy: Trophy, wrench: Wrench, yinyang: YinYang, crosshair: Crosshair, bone: Bone, alien: Alien,
-  finn: FinnTheHuman, aperture: Aperture, bowlfood: BowlFood, ufo: FlyingSaucer, guitar: Guitar,
-  handeye: HandEye, peace: HandPeace, puzzle: PuzzlePiece, shrimp: Shrimp, usercircle: UserCircle,
-  yarn: Yarn, confetti: Confetti, headphones: Headphones, martini: Martini, popcorn: Popcorn,
-}
+  baseball: 'Baseball', basketball: 'Basketball', bicycle: 'Bicycle',
+  boat: 'Boat', cake: 'Cake', coffee: 'Coffee', feather: 'Feather', gamepad: 'GameController',
+  burger: 'Hamburger', hexagon: 'Hexagon', icecream: 'IceCream', key: 'Key', bulb: 'Lightbulb',
+  music: 'MusicNotes', pizza: 'Pizza', rainbow: 'Rainbow', shield: 'Shield', shootingstar: 'ShootingStar',
+  smiley: 'Smiley', soccer: 'SoccerBall', spade: 'Spade', sword: 'Sword',
+  trophy: 'Trophy', wrench: 'Wrench', yinyang: 'YinYang', crosshair: 'Crosshair', bone: 'Bone', alien: 'Alien',
+  finn: 'FinnTheHuman', aperture: 'Aperture', bowlfood: 'BowlFood', ufo: 'FlyingSaucer', guitar: 'Guitar',
+  handeye: 'HandEye', peace: 'HandPeace', puzzle: 'PuzzlePiece', shrimp: 'Shrimp', usercircle: 'UserCircle',
+  yarn: 'Yarn', confetti: 'Confetti', headphones: 'Headphones', martini: 'Martini', popcorn: 'Popcorn',
+}).map(([k, name]) => [k, ICONS[_kebab(name)] || laterIcon(name)]))
 
 // Pickable pool = the shared service/profile set. Profiles render each in a
 // coloured circle; services render the same names duotone.

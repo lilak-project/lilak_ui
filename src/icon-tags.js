@@ -224,6 +224,7 @@ export const ICON_TAGS = {
   'shield-check': ["badge","security","defense","authentication","authenticated","guarded","locked","encrypted","encryption","system","objects"],
   'shooting-star': ["wish","comet","meteor","nature"],
   'shopping-cart': ["ecommerce","market","basket","buying","groceries","checkout","places","locations","commerce","maps & travel","objects"],
+  'shopping-cart-simple': ["ecommerce","market","basket","buying","groceries","checkout","places","locations","commerce","maps & travel","objects"],
   shrimp: ["food","seafood","prawn","commerce","nature"],
   shuffle: ["music","audio","randomize","crossed","media","arrows","system"],
   'sign-in': ["signin","login","log in","enter","system"],

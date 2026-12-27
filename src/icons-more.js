@@ -1,0 +1,22 @@
+/** The icons only a person picks (icons.jsx, LATER; Avatar.jsx's old names): loaded by icons.jsx when one is drawn. */
+export {
+  Acorn, Airplane, Alarm, Alien, AndroidLogo, Aperture, ArrowFatRight, ArrowSquareRight, ArrowsLeftRight, Baby,
+  Backpack, Bag, Balloon, Bank, Barcode, Baseball, Basketball, Bathtub, Bed, Bicycle, Binary, Binoculars, Bird,
+  Boat, Bomb, Bone, Book, Books, BowlFood, BracketsAngle, Brain, Bridge, Briefcase, Broom, Buildings, Bus,
+  Butterfly, Cactus, Cake, Calculator, Campfire, Car, Cardholder, Carrot, CastleTurret, Cat, ChartPie,
+  ChartScatter, Clipboard, Clock, ClockCounterClockwise, Cloud, Club, Code, Coffee, Coins, Compass, Confetti,
+  CreditCard, Database, Desktop, Detective, Diamond, Disc, DiscordLogo, Dog, Door, DotsNine, Drop, Ear, Egg,
+  Factory, Faders, Feather, FinnTheHuman, Fire, FirstAid, Fish, Flag, Flashlight, Flower, FlowerLotus,
+  FlyingSaucer, ForkKnife, GameController, Gavel, Gift, GitBranch, Globe, GraduationCap, Guitar, Hamburger,
+  Hammer, Hand, HandEye, HandPalm, HandPeace, Handbag, HandsClapping, Handshake, HardDrive, Headphones, Heart,
+  Heartbeat, Horse, Hourglass, IceCream, IntersectSquare, Keyboard, Ladder, Lamp, Laptop, Leaf, LegoSmiley,
+  Lifebuoy, Lightning, LinuxLogo, ListChecks, MagicWand, Mailbox, MapPin, Martini, MaskHappy,
+  Medal, Money, Monitor, Mountains, MusicNote, MusicNotes, Newspaper, Notepad, NuclearPlant, PaintBrush,
+  PaintBucket, Parachute, Path, Pause, PawPrint, Pen, Percent, Person, PersonArmsSpread, Phone, PiggyBank,
+  Pill, Pizza, Planet, Plant, PlugCharging, Popcorn, Prohibit, PuzzlePiece, QrCode, Rabbit, Radioactive,
+  Rainbow, Receipt, Recycle, RedditLogo, Rocket, RocketLaunch, Ruler, Scales, Scissors, Scroll, Shield,
+  ShieldCheck, ShootingStar, ShoppingCart, ShoppingCartSimple, Shrimp, Shuffle, SignIn, Siren, Skull, Smiley, SmileyWink,
+  Snowflake, SoccerBall, Spade, Sparkle, SpeakerHigh, Spiral, Sunglasses, Swap, Sword, Syringe, Taxi,
+  ThumbsDown, ThumbsUp, Ticket, Timer, Toilet, Tooth, Tornado, Train, Trophy, Truck, Umbrella, UserCircle,
+  UsersThree, VideoCamera, Wallet, Watch, WaveSine, WifiHigh, Wind, Wine, Yarn, YinYang,
+} from '@phosphor-icons/react'

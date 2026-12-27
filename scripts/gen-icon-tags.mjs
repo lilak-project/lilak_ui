@@ -24,10 +24,12 @@ const src = readFileSync(iconsJsx, 'utf8')
 const kebab = (s) =>
   s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase()
 
-// The names we ship: the _EXTRA picker set + the curated PROJECT_ICONS.
+// The names we ship: the _EXTRA and LATER picker sets + the curated PROJECT_ICONS.
 const extra = src.match(/const _EXTRA = \{\n([\s\S]*?)\n\}\n/)
 if (!extra) throw new Error('could not find the _EXTRA block in icons.jsx')
-const fromExtra = extra[1].split(',').map((s) => s.trim()).filter(Boolean).map(kebab)
+const later = src.match(/const LATER = `\n([\s\S]*?)\n`/)
+if (!later) throw new Error('could not find the LATER list in icons.jsx')
+const fromExtra = [...extra[1].split(','), ...later[1].split(/\s+/)].map((s) => s.trim()).filter(Boolean).map(kebab)
 
 const proj = src.match(/export const PROJECT_ICONS = \[\n([\s\S]*?)\n\]/)
 if (!proj) throw new Error('could not find PROJECT_ICONS in icons.jsx')

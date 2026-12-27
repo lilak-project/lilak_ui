@@ -9,7 +9,7 @@
  * Consumers using the kit from source need `@phosphor-icons/react` installed
  * (it's a kit dependency; Vite resolves it from the consumer's node_modules).
  */
-import { forwardRef, createElement } from 'react'
+import { forwardRef, createElement, useSyncExternalStore } from 'react'
 import { ICON_TAGS } from './icon-tags.js'
 import {
   IconBase,
@@ -30,7 +30,11 @@ import {
   Cheers, File as FileIcon, BeerStein,
   Star,
   AlignLeft, SquareHalf, RectangleDashed, ArrowClockwise, GearSix, Tabs, Rows,
+  ArrowSquareOut, Note, NoteBlank, Stop, Repeat, Tray, TrayArrowDown, BoxArrowDown, EnvelopeSimple, ArrowBendDoubleUpLeft, ArrowBendUpRight,
+  BookmarkSimple, CornersOut, CornersIn, LockSimple, LockSimpleOpen, ArrowsOutLineHorizontal, ArrowsInLineHorizontal,
   NumberFive, NumberSix, NumberSeven, NumberEight, NumberNine,
+  TextB, TextItalic, TextUnderline, TextStrikethrough, Code, TextHOne, TextHTwo, TextHThree, ListBullets, ListNumbers, ListChecks,
+  Quotes, TextOutdent, TextAlignCenter, LinkBreak, ArrowDown, FilePlus, Percent, ArrowLineUp, ArrowLineDown, ArrowElbowDownLeft, Browser, ArrowUp, ArrowLeft, ArrowRight, Minus,
 } from '@phosphor-icons/react'
 
 const WEIGHTS = ['thin', 'light', 'regular', 'bold', 'fill', 'duotone']
@@ -70,6 +74,11 @@ export const ICONS = {
   close: X, x: X,
   // the rack title bar and editor strips (racklist bar.jsx, panes.jsx), by their Phosphor names
   'align-left': AlignLeft, 'square-half': SquareHalf, 'rectangle-dashed': RectangleDashed, 'arrow-clockwise': ArrowClockwise, 'eye-slash': EyeSlash, 'gear-six': GearSix, tabs: Tabs, rows: Rows,
+  'bookmark-simple': BookmarkSimple, 'corners-out': CornersOut, 'corners-in': CornersIn, 'lock-simple': LockSimple, 'lock-simple-open': LockSimpleOpen,
+  'arrows-out-line-horizontal': ArrowsOutLineHorizontal, 'arrows-in-line-horizontal': ArrowsInLineHorizontal,
+  'arrow-square-out': ArrowSquareOut, 'download-simple': DownloadSimple, note: Note, 'note-blank': NoteBlank, stop: Stop, repeat: Repeat, tray: Tray, 'tray-arrow-down': TrayArrowDown, 'box-arrow-down': BoxArrowDown, 'envelope-simple': EnvelopeSimple,
+  'arrow-bend-double-up-left': ArrowBendDoubleUpLeft, 'arrow-bend-up-right': ArrowBendUpRight,
+  'arrow-line-up': ArrowLineUp, 'arrow-line-down': ArrowLineDown, 'arrow-elbow-down-left': ArrowElbowDownLeft, browser: Browser,
   search: MagnifyingGlass, tag: Hash, hash: Hash,
   command: Command, terminal: Terminal, system: Terminal,
   settings: Gear, gear: Gear,
@@ -103,6 +112,11 @@ export const ICONS = {
   'test-tube': TestTube, dna: Dna, magnet: Magnet,
   gauge: Gauge, thermometer: Thermometer, lightbulb: Lightbulb, wrench: Wrench,
   wall: Wall,
+  // a text's marks (note's toolbox)
+  'text-b': TextB, 'text-italic': TextItalic, 'text-underline': TextUnderline, 'text-strikethrough': TextStrikethrough, code: Code,
+  'text-h-one': TextHOne, 'text-h-two': TextHTwo, 'text-h-three': TextHThree, 'list-bullets': ListBullets, 'list-numbers': ListNumbers,
+  'list-checks': ListChecks, quotes: Quotes, 'text-outdent': TextOutdent, 'text-align-center': TextAlignCenter,
+  'link-break': LinkBreak, 'arrow-down': ArrowDown, 'arrow-up': ArrowUp, 'arrow-left': ArrowLeft, 'arrow-right': ArrowRight, minus: Minus, 'file-plus': FilePlus, percent: Percent,
   cpu: Cpu, hexagon: Hexagon, shapes: Shapes, crosshair: Crosshair, polygon: Polygon,
   pulse: Pulse, waveform: Waveform, 'chart-line-up': ChartLineUp, circuitry: Circuitry, graph: Graph,
 }
@@ -124,61 +138,65 @@ export const randomProjectIcon = () => PROJECT_ICONS[Math.floor(Math.random() * 
 // would bloat the bundle). Each is added to the ICONS map under its kebab name, so
 // a service can store any of these and the kit renders it (incl. duotone).
 import {
-  Acorn, Airplane, Alarm, Alien, AndroidLogo, Aperture, AppWindow, Archive, ArrowFatRight, ArrowSquareRight, ArrowsLeftRight, Atom, DotsNine, ListChecks, PlugCharging, WaveSine, ArrowCounterClockwise, ClockCounterClockwise,
-  Baby, Backpack, Bag, Balloon, Bank, Barcode, Bathtub, Bed, Bicycle, Binary, Binoculars, Bird,
-  Boat, Bomb, Bone, Book, BookOpen, Books, BowlFood, BracketsAngle, Brain, Bridge, Briefcase,
-  Broadcast, Broom, Bug, Buildings, Bus, Butterfly, Cactus, Cake, Calculator, Campfire, Car,
-  Cardholder, Carrot, CastleTurret, Cat, ChartPie, ChartScatter, ChatCircle, Circle, Clipboard,
-  Clock, Cloud, Club, Code, Coffee, Coins, Compass, Confetti, Cookie, CreditCard, Crop, Crown,
-  Cube, Database, Desktop, Detective, Diamond, Disc, DiscordLogo, Dog, Door, Drop, Ear, Egg,
-  Envelope, EnvelopeOpen, Eraser, Factory, Faders, Feather, File, FileText, Fingerprint, FinnTheHuman, Fire,
-  FirstAid, Fish, Flag, Flashlight, FlowerLotus, FlyingSaucer, ForkKnife, GameController, Gavel,
-  Ghost, Gift, GitBranch, GithubLogo, Globe, GraduationCap, Guitar, Hammer, Hand, HandPalm,
-  Handbag, HandsClapping, Handshake, HardDrive, Headphones, Heart, Heartbeat, Horse, Hourglass,
-  IceCream, IntersectSquare, Keyboard, Ladder, Lamp, Laptop, Leaf, LegoSmiley, Lifebuoy,
-  Lightning, LinkSimple, LinuxLogo, Lock, MagicWand, Mailbox, MapPin, Martini, MaskHappy, Medal, Megaphone,
-  Microphone, Money, Monitor, Mountains, MusicNote, Newspaper, Notepad, NuclearPlant, NumberFour,
-  NumberOne, NumberThree, NumberTwo, NumberZero, PaintBrush, PaintBucket, Parachute, Path, Pause,
-  PawPrint, Pen, PencilLine, Percent, Person, PersonArmsSpread, Phone, PiggyBank, Pill, Pizza,
-  Planet, Plant, Popcorn, Presentation, Printer, Prohibit, PuzzlePiece, QrCode, Rabbit, Radio,
-  Radioactive, Rainbow, Receipt, Recycle, RedditLogo, Rocket, RocketLaunch, Ruler, Scales,
-  Scissors, Scroll, Shield, ShieldCheck, ShootingStar, ShoppingCart, Shrimp, Shuffle, SignIn,
-  Siren, Skull, Smiley, SmileyWink, Snowflake, Spade, Sparkle, SpeakerHigh, Spinner, Spiral,
-  Sunglasses, Swap, Sword, Syringe, Taxi, ThumbsDown, ThumbsUp, Ticket, Timer, Toilet, Toolbox,
-  Tooth, Tornado, Train, Tree, Trophy, Truck, Umbrella, UsersThree, VideoCamera, Wallet, Watch,
-  WifiHigh, Wind, Wine, Yarn,
+  AppWindow, Archive, Atom, ArrowCounterClockwise, BookOpen, Broadcast, Bug, ChatCircle, Circle, Cookie, Crop,
+  Crown, Cube, Envelope, EnvelopeOpen, Eraser, File, FileText, Fingerprint, Ghost, GithubLogo, LinkSimple, Lock, Megaphone,
+  Microphone, NumberFour, NumberOne, NumberThree, NumberTwo, NumberZero, PencilLine, Presentation, Printer,
+  Radio, Spinner, Toolbox, Tree,
 } from '@phosphor-icons/react'
 
+// Named somewhere in the code, so in the bundle; the others wait in LATER.
 const _EXTRA = {
-  Acorn, Airplane, Alarm, Alien, AndroidLogo, Aperture, AppWindow, Archive, ArrowFatRight, ArrowSquareRight, ArrowsLeftRight, Atom, DotsNine, ListChecks, PlugCharging, WaveSine, ArrowCounterClockwise, ClockCounterClockwise,
-  Baby, Backpack, Bag, Balloon, Bank, Barcode, Bathtub, Bed, Bicycle, Binary, Binoculars, Bird,
-  Boat, Bomb, Bone, Book, BookOpen, Books, BowlFood, BracketsAngle, Brain, Bridge, Briefcase,
-  Broadcast, Broom, Bug, Buildings, Bus, Butterfly, Cactus, Cake, Calculator, Campfire, Car,
-  Cardholder, Carrot, CastleTurret, Cat, ChartPie, ChartScatter, ChatCircle, Circle, Clipboard,
-  Clock, Cloud, Club, Code, Coffee, Coins, Compass, Confetti, Cookie, CreditCard, Crop, Crown,
-  Cube, Database, Desktop, Detective, Diamond, Disc, DiscordLogo, Dog, Door, Drop, Ear, Egg,
-  Envelope, EnvelopeOpen, Eraser, Eye, Factory, Faders, Feather, File, FileText, Fingerprint, FinnTheHuman,
-  Fire, FirstAid, Fish, Flag, Flashlight, FlowerLotus, FlyingSaucer, ForkKnife, GameController,
-  Gavel, Ghost, Gift, GitBranch, GithubLogo, Globe, GraduationCap, Guitar, Hammer, Hand, HandPalm,
-  Handbag, HandsClapping, Handshake, HardDrive, Headphones, Heart, Heartbeat, Horse, Hourglass,
-  IceCream, IntersectSquare, Keyboard, Ladder, Lamp, Laptop, Leaf, LegoSmiley, Lifebuoy,
-  Lightning, LinkSimple, LinuxLogo, Lock, MagicWand, Mailbox, MapPin, Martini, MaskHappy, Medal, Megaphone,
-  Microphone, Money, Monitor, Moon, Mountains, MusicNote, Newspaper, Notepad, NuclearPlant,
-  NumberFour, NumberOne, NumberThree, NumberTwo, NumberZero, PaintBrush, PaintBucket, Parachute,
-  Path, Pause, PawPrint, Pen, PencilLine, Percent, Person, PersonArmsSpread, Phone, PiggyBank,
-  Pill, Pizza, Planet, Plant, Play, Popcorn, Presentation, Printer, Prohibit, PuzzlePiece, QrCode,
-  Rabbit, Radio, Radioactive, Rainbow, Receipt, Recycle, RedditLogo, Robot, Rocket, RocketLaunch,
-  Ruler, Scales, Scissors, Scroll, Shield, ShieldCheck, ShootingStar, ShoppingCart, Shrimp,
-  Shuffle, SignIn, Siren, Skull, Smiley, SmileyWink, Snowflake, Spade, Sparkle, SpeakerHigh,
-  Spinner, Spiral, Star, Sunglasses, Swap, Sword, Syringe, Taxi, ThumbsDown, ThumbsUp, Ticket,
-  Timer, Toilet, Toolbox, Tooth, Tornado, Train, Tree, Trophy, Truck, Umbrella, UsersThree,
-  VideoCamera, Wallet, Watch, WifiHigh, Wind, Wine, Yarn,
+  AppWindow, Archive, Atom, ArrowCounterClockwise, BookOpen, Broadcast, Bug, ChatCircle, Circle, Cookie, Crop,
+  Crown, Cube, Envelope, EnvelopeOpen, Eraser, Eye, File, FileText, Fingerprint, Ghost, GithubLogo, LinkSimple, Lock,
+  Megaphone, Microphone, Moon, NumberFour, NumberOne, NumberThree, NumberTwo, NumberZero, PencilLine, Play,
+  Presentation, Printer, Radio, Robot, Spinner, Star, Toolbox, Tree,
 }
-const _kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase()
-for (const [k, C] of Object.entries(_EXTRA)) { const n = _kebab(k); if (!ICONS[n]) ICONS[n] = C }
+// Only ever picked by a person (the icon picker, a service's own icon, a profile): these weigh more than
+// all the rest of a rack service, so they are a file of their own (icons-more.js, the same names), fetched
+// the first time one is drawn. Name one in code and it still works; move it up to have it at once.
+const LATER = `
+  Acorn Airplane Alarm Alien AndroidLogo Aperture ArrowFatRight ArrowSquareRight ArrowsLeftRight DotsNine
+  ListChecks PlugCharging WaveSine ClockCounterClockwise Baby Backpack Bag Balloon Bank Barcode Bathtub Bed
+  Bicycle Binary Binoculars Bird Boat Bomb Bone Book Books BowlFood BracketsAngle Brain Bridge Briefcase Broom
+  Buildings Bus Butterfly Cactus Cake Calculator Campfire Car Cardholder Carrot CastleTurret Cat ChartPie
+  ChartScatter Clipboard Clock Cloud Club Code Coffee Coins Compass Confetti CreditCard Database Desktop
+  Detective Diamond Disc DiscordLogo Dog Door Drop Ear Egg Factory Faders Feather FinnTheHuman Fire FirstAid
+  Fish Flag Flashlight FlowerLotus FlyingSaucer ForkKnife GameController Gavel Gift GitBranch Globe
+  GraduationCap Guitar Hammer Hand HandPalm Handbag HandsClapping Handshake HardDrive Headphones Heart
+  Heartbeat Horse Hourglass IceCream IntersectSquare Keyboard Ladder Lamp Laptop Leaf LegoSmiley Lifebuoy
+  Lightning LinuxLogo MagicWand Mailbox MapPin Martini MaskHappy Medal Money Monitor Mountains
+  MusicNote Newspaper Notepad NuclearPlant PaintBrush PaintBucket Parachute Path Pause PawPrint Pen Percent
+  Person PersonArmsSpread Phone PiggyBank Pill Pizza Planet Plant Popcorn Prohibit PuzzlePiece QrCode Rabbit
+  Radioactive Rainbow Receipt Recycle RedditLogo Rocket RocketLaunch Ruler Scales Scissors Scroll Shield
+  ShieldCheck ShootingStar ShoppingCart ShoppingCartSimple Shrimp Shuffle SignIn Siren Skull Smiley SmileyWink Snowflake Spade
+  Sparkle SpeakerHigh Spiral Sunglasses Swap Sword Syringe Taxi ThumbsDown ThumbsUp Ticket Timer Toilet Tooth
+  Tornado Train Trophy Truck Umbrella UsersThree VideoCamera Wallet Watch WifiHigh Wind Wine Yarn
+`.trim().split(/\s+/)
+
+let _more = null, _asked = null
+const _wait = new Set()
+const NOTHING = new Map()
+function _askMore() {
+  _asked ||= import('./icons-more.js')
+    .then((m) => { _more = m; _wait.forEach((f) => f()) })
+    .catch(() => { _asked = null })       // offline, or a build since replaced: the next one drawn asks again
+}
+/** Ask for icons-more.js now: a page that will surely draw one (the portal's service cards). */
+export const moreIcons = () => { if (!_more) _askMore() }
+/** An icon of icons-more.js by its Phosphor name: an empty box of its size until the file is here. */
+export function laterIcon(k) {
+  const C = forwardRef((props, ref) => {
+    const I = useSyncExternalStore((f) => { _wait.add(f); if (!_more) _askMore(); return () => _wait.delete(f) }, () => _more?.[k], () => undefined)
+    return I ? createElement(I, { ref, ...props }) : createElement(IconBase, { ref, ...props, weights: NOTHING })
+  })
+  C.displayName = `${k}Icon`
+  return C
+}
+export const _kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase()
+for (const [k, C] of [...Object.entries(_EXTRA), ...LATER.map((k) => [k, laterIcon(k)])]) { const n = _kebab(k); if (!ICONS[n]) ICONS[n] = C }
 
 // The full pool the icon PICKER offers (curated project marks + the extended set).
-export const PICKER_ICONS = Array.from(new Set([...PROJECT_ICONS, ...Object.keys(_EXTRA).map(_kebab)])).sort()
+export const PICKER_ICONS = Array.from(new Set([...PROJECT_ICONS, ...Object.keys(_EXTRA).map(_kebab), ...LATER.map(_kebab)])).sort()
 
 /**
  * searchIcons — filter a list of icon names by a query, the way phosphoricons.com
@@ -298,7 +316,32 @@ const TabsX = customIcon({
   regular: <path d={`${TALL_TABS}M62,110l36,36M98,110l-36,36`} fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />,
 }, 'TabsX')
 ICONS['tabs-tall'] = TabsTall
+/** Phosphor's "file" with its "clock-counter-clockwise" in front, the file's lines cut short round
+ *  the clock: the rack title bar's "open the tab closed last". */
+ICONS['file-clock'] = customIcon({
+  regular: <>
+    <path d="M66,204H16V12H120l56,56H120V12" fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+    <path transform="translate(57 59) scale(.82)" stroke="currentColor" strokeWidth="4" d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z" />
+  </>,
+}, 'FileClock')
 ICONS['tabs-x'] = TabsX
+/** Going out and keeping nothing: Phosphor's "file-x", its × half as large again so it reads at a button's size. */
+ICONS['file-discard'] = customIcon({
+  regular: <>
+    <path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z" />
+    <path d="M92,120l72,72M164,120l-72,72" fill="none" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+  </>,
+}, 'FileDiscard')
+/** A HWPX file, as Phosphor's "file-html" says HTML, out of its own letters at its size and weight: the sheet and
+ *  the H are file-html's, the W its M turned over, the P file-jpg's and the X file-jsx's, brought to its height. */
+ICONS['file-hwpx'] = customIcon({
+  regular: <>
+    <path d="M216,120V88a8,8,0,0,0-2.34-5.66l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40v80a8,8,0,0,0,16,0V40h88V88a8,8,0,0,0,8,8h48v24a8,8,0,0,0,16,0ZM160,51.31,188.69,80H160ZM68,160v48a8,8,0,0,1-16,0V192H32v16a8,8,0,0,1-16,0V160a8,8,0,0,1,16,0v16H52V160a8,8,0,0,1,16,0Z" />
+    <path transform="matrix(1 0 0 -1 -56 368)" d="M196,160v48a8,8,0,0,1-16,0V184l-9.6,12.8a8,8,0,0,1-12.8,0L148,184v24a8,8,0,0,1-16,0V160a8,8,0,0,1,14.4-4.8L164,178.67l17.6-23.47A8,8,0,0,1,196,160Z" />
+    <path d="M172,152H156a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0v-8h8a24,24,0,0,0,0-48Zm0,32h-8V168h8a8,8,0,0,1,0,16Z" />
+    <path d="M212,160l32,48M244,160l-32,48" fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" />
+  </>,
+}, 'FileHwpx')
 
 /** `txt:AB` → the text a letter icon shows (A–Z, 0–9, 1–4 of them), else "". */
 export const iconText = (name) => (typeof name === 'string' && name.startsWith('txt:')

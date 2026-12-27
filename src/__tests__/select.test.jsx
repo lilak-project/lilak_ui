@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import Select from '../components/Select.jsx'
+import Select, { Combo } from '../components/Select.jsx'
 
 function Field({ onPick, start = 'b' }) {
   const [v, setV] = useState(start)
@@ -29,6 +29,12 @@ function render(el) {
 }
 
 describe('Select', () => {
+  it('marks what cannot be picked: a group and an option that is off', () => {
+    render(<Field onPick={() => {}} />)
+    open()
+    expect([...document.querySelectorAll('.lk-select-off')].map((e) => e.textContent)).toEqual(['G', 'Off'])
+  })
+
   it('shows the value, and a press picks with the shape a <select> hands over', () => {
     const onPick = vi.fn()
     render(<Field onPick={onPick} />)
@@ -63,7 +69,7 @@ describe('Select', () => {
     expect(list()).toBeNull()
   })
 
-  it('opens with a search box over more than six, and what is typed narrows it', () => {
+  it('opens with a search box from six on, and what is typed narrows it', () => {
     const onPick = vi.fn()
     const many = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf']
     render(<Select name="m" value="Alpha" onChange={(e) => onPick(e.target)}>{many.map((n) => <option key={n} value={n}>{n}</option>)}</Select>)
@@ -84,9 +90,64 @@ describe('Select', () => {
     expect(document.activeElement).toBe(q('.lk-select-find'))
   })
 
-  it('six or fewer: no search box', () => {
+  it('search={false}: no box however many', () => {
+    render(<Select value="1" search={false} onChange={() => {}}>{[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{n}</option>)}</Select>)
+    open()
+    expect(q('.lk-select-find')).toBeNull()
+  })
+
+  it('five or fewer: no search box', () => {
     render(<Field onPick={vi.fn()} />)
     open()
     expect(q('.lk-select-find')).toBeNull()
+  })
+})
+
+describe('Combo', () => {
+  function Box({ start = '', heard, ...p }) {
+    const [v, setV] = useState(start)
+    return <Combo value={v} onChange={(t) => { setV(t); heard?.(t) }} options={['STARK', { value: 'TPC', hint: 'chamber' }]} {...p} />
+  }
+  const offers = () => [...document.querySelectorAll('[role=option]')].map((o) => o.textContent)
+  const type = (v) => act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(trigger(), v)
+    trigger().dispatchEvent(new Event('input', { bubbles: true }))
+  })
+
+  it('offers on an empty box, narrows by word or hint, and a pick is heard as typed', () => {
+    const heard = vi.fn()
+    render(<Box heard={heard} />)
+    act(() => trigger().focus())
+    expect(offers()).toEqual(['STARK', 'TPCchamber'])
+    type('cham')
+    expect(offers()).toEqual(['TPCchamber'])
+    key('ArrowDown'); key('Enter')
+    expect(heard).toHaveBeenLastCalledWith('TPC')
+    expect(list()).toBeNull()
+  })
+
+  it('leaves a filled box alone until ↓, then offers everything', () => {
+    render(<Box start="TPC" />)
+    act(() => trigger().focus())
+    expect(list()).toBeNull()
+    key('ArrowDown')
+    expect(offers()).toEqual(['STARK', 'TPCchamber'])
+  })
+
+  it('Enter with none chosen: onEnter, or else the form is sent', () => {
+    const entered = vi.fn()
+    const press = () => { const e = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }); act(() => { trigger().dispatchEvent(e) }); return e.defaultPrevented }
+    render(<Box start="new" onEnter={entered} />)
+    expect(press()).toBe(true)
+    expect(entered).toHaveBeenCalledTimes(1)
+    render(<Box start="new" />)
+    expect(press()).toBe(false)
+  })
+
+  it('draws two hundred at most', () => {
+    render(<Box options={Array.from({ length: 250 }, (_, i) => `n${i}`)} />)
+    act(() => trigger().focus())
+    expect(offers()).toHaveLength(200)
+    expect(list().lastChild.textContent).toBe('+50')
   })
 })

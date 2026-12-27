@@ -42,7 +42,7 @@ export { default as CrudTable } from './crud/CrudTable.jsx'
 export { default as CrudForm } from './crud/CrudForm.jsx'
 
 // icons (Phosphor, via one semantic map) + custom-icon factories
-export { default as Icon, ICONS, customIcon, strokeIcon, fillIcon, PROJECT_ICONS, PICKER_ICONS, randomProjectIcon, searchIcons, iconText } from './icons.jsx'
+export { default as Icon, ICONS, customIcon, strokeIcon, fillIcon, PROJECT_ICONS, PICKER_ICONS, randomProjectIcon, searchIcons, iconText, moreIcons } from './icons.jsx'
 export { ICON_TAGS } from './icon-tags.js'
 
 // log system (ported from lilak_elog)
@@ -85,7 +85,7 @@ export { default as Modal } from './components/Modal.jsx'
 export { default as CameraCapture } from './components/CameraCapture.jsx'
 export { default as DataTable } from './components/DataTable.jsx'
 export { default as Menu } from './components/Menu.jsx'
-export { default as Select } from './components/Select.jsx'
+export { default as Select, Combo } from './components/Select.jsx'
 export { default as ColorSettings } from './components/ColorSettings.jsx'
 export { default as ColorPicker } from './components/ColorPicker.jsx'
 export { default as TopBar } from './components/TopBar.jsx'
