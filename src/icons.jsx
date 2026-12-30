@@ -17,7 +17,7 @@ import {
   Sun, Moon, CloudSun, CaretDown, CaretRight, CaretUp, CaretLeft,
   Plus, Trash, Copy, ClipboardText, Warning, WarningCircle, Check, CheckCircle,
   Info, PaperPlaneTilt, Paperclip, ArrowsClockwise, User, SignOut, ArrowBendUpLeft,
-  List, DotsThree, DotsSixVertical, SquaresFour, FolderPlus, Stack, PencilSimple, FloppyDisk, Funnel, Tag, Link, PushPin,
+  List, DotsThree, DotsThreeOutline, DotsSixVertical, SquaresFour, FolderPlus, Stack, PencilSimple, FloppyDisk, Funnel, Tag, Link, PushPin,
   Eye, EyeSlash, Question, Command,
   Flask, Notebook, Images, ChatsCircle, ChartBar, CalendarBlank, FolderOpen, House,
   Play, SlidersHorizontal, TreeStructure, MapTrifold, ChartLine,
@@ -34,7 +34,7 @@ import {
   BookmarkSimple, CornersOut, CornersIn, LockSimple, LockSimpleOpen, ArrowsOutLineHorizontal, ArrowsInLineHorizontal,
   NumberFive, NumberSix, NumberSeven, NumberEight, NumberNine,
   TextB, TextItalic, TextUnderline, TextStrikethrough, Code, TextHOne, TextHTwo, TextHThree, ListBullets, ListNumbers, ListChecks,
-  Quotes, TextOutdent, TextAlignCenter, LinkBreak, ArrowDown, FilePlus, Percent, ArrowLineUp, ArrowLineDown, ArrowElbowDownLeft, Browser, ArrowUp, ArrowLeft, ArrowRight, Minus,
+  Quotes, TextOutdent, TextAlignCenter, LinkBreak, LinkSimpleHorizontal, ArrowDown, FilePlus, Percent, ArrowLineUp, ArrowLineDown, ArrowElbowDownLeft, Browser, ArrowUp, ArrowLeft, ArrowRight, Minus,
 } from '@phosphor-icons/react'
 
 const WEIGHTS = ['thin', 'light', 'regular', 'bold', 'fill', 'duotone']
@@ -85,7 +85,7 @@ export const ICONS = {
   'toggle-left': ToggleLeft, 'toggle-right': ToggleRight,
   theme: Sun, sun: Sun, moon: Moon, contrast: CloudSun,
   'caret-down': CaretDown, 'caret-up': CaretUp, 'caret-left': CaretLeft, 'caret-right': CaretRight,
-  'drag-handle': DotsSixVertical, 'dots-six-vertical': DotsSixVertical, 'squares-four': SquaresFour,
+  'drag-handle': DotsSixVertical, 'dots-six-vertical': DotsSixVertical, 'dots-three-outline': DotsThreeOutline, 'squares-four': SquaresFour,
   'folder-plus': FolderPlus, stack: Stack, broadcast: Broadcast,
   plus: Plus, trash: Trash, edit: PencilSimple, save: FloppyDisk,
   copy: Copy, paste: ClipboardText,
@@ -116,7 +116,7 @@ export const ICONS = {
   'text-b': TextB, 'text-italic': TextItalic, 'text-underline': TextUnderline, 'text-strikethrough': TextStrikethrough, code: Code,
   'text-h-one': TextHOne, 'text-h-two': TextHTwo, 'text-h-three': TextHThree, 'list-bullets': ListBullets, 'list-numbers': ListNumbers,
   'list-checks': ListChecks, quotes: Quotes, 'text-outdent': TextOutdent, 'text-align-center': TextAlignCenter,
-  'link-break': LinkBreak, 'arrow-down': ArrowDown, 'arrow-up': ArrowUp, 'arrow-left': ArrowLeft, 'arrow-right': ArrowRight, minus: Minus, 'file-plus': FilePlus, percent: Percent,
+  'link-break': LinkBreak, 'link-simple-horizontal': LinkSimpleHorizontal, 'arrow-down': ArrowDown, 'arrow-up': ArrowUp, 'arrow-left': ArrowLeft, 'arrow-right': ArrowRight, minus: Minus, 'file-plus': FilePlus, percent: Percent,
   cpu: Cpu, hexagon: Hexagon, shapes: Shapes, crosshair: Crosshair, polygon: Polygon,
   pulse: Pulse, waveform: Waveform, 'chart-line-up': ChartLineUp, circuitry: Circuitry, graph: Graph,
 }
