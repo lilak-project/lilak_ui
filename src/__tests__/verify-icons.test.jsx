@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import * as P from '@phosphor-icons/react'
-import { AVATAR_ICON_MAP } from '../components/Avatar.jsx'
+import { AVATAR_ICON_MAP, avatarFor } from '../components/Avatar.jsx'
 import Icon, { ICONS, PICKER_ICONS, iconText, searchIcons } from '../icons.jsx'
 
 const ADDED = `baby acorn android-logo brackets-angle bug cactus car castle-turret cat chart-scatter code
@@ -28,6 +28,12 @@ describe('icon set', () => {
   })
   it('drops the removed icons everywhere', () => {
     expect(GONE.filter((n) => ICONS[n] || PICKER_ICONS.includes(n))).toEqual([])
+  })
+  it('offers the faces (jungwoo, soomi, tony) to pick, and never deals one', () => {
+    expect(PICKER_ICONS).toEqual(expect.arrayContaining(['jungwoo', 'soomi', 'tony']))
+    const dealt = Array.from({ length: 5000 }, (_, i) => avatarFor(`user${i}`).profile_shape)
+    expect(dealt.filter((n) => ICONS[n].face)).toEqual([])
+    expect(new Set(dealt).size).toBe(PICKER_ICONS.length - 3)
   })
   it('keeps horse/timer (sports is only a secondary tag)', () => {
     expect(PICKER_ICONS).toEqual(expect.arrayContaining(['horse', 'timer']))

@@ -45,6 +45,9 @@ export const AVATAR_ICON_MAP = Object.fromEntries(Object.entries({
 // Pickable pool = the shared service/profile set. Profiles render each in a
 // coloured circle; services render the same names duotone.
 export const AVATAR_ICONS = PICKER_ICONS
+// What chance may deal: not a person's own face. (The per-seed pick goes by this list's length, so adding to it
+// would change the icon of everybody who never chose one.)
+const DEALT = AVATAR_ICONS.filter((n) => !ICONS[n].face)
 
 /** Backgrounds dark enough that the white icon always reads (no colour forces a
  *  dark icon). Black is reserved for managers and is NOT in this pool — apps
@@ -77,7 +80,7 @@ const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
 
 /** Random icon + color. */
 export function randomAvatar() {
-  return { profile_shape: pick(AVATAR_ICONS), profile_color: pick(AVATAR_COLORS) }
+  return { profile_shape: pick(DEALT), profile_color: pick(AVATAR_COLORS) }
 }
 
 /** Stable icon + color derived from a string (usually username). */
@@ -85,7 +88,7 @@ export function avatarFor(seed) {
   let x = 2166136261 >>> 0
   for (const c of String(seed || '')) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0 }
   return {
-    profile_shape: AVATAR_ICONS[x % AVATAR_ICONS.length],
+    profile_shape: DEALT[x % DEALT.length],
     profile_color: AVATAR_COLORS[(x >>> 8) % AVATAR_COLORS.length],
   }
 }
@@ -122,7 +125,8 @@ export default function Avatar({ icon, color, seed, size = 36, weight = 'fill', 
       }}
       {...rest}
     >
-      <Cmp size={Math.round(size * 0.56)} weight={weight} color={fg} />
+      {/* a face is round like the circle, so it may fill more of it than an object does */}
+      <Cmp size={Math.round(size * (Cmp.face ? 0.74 : 0.56))} weight={weight} color={fg} />
     </span>
   )
 }

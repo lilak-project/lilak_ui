@@ -196,7 +196,7 @@ export const _kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/(
 for (const [k, C] of [...Object.entries(_EXTRA), ...LATER.map((k) => [k, laterIcon(k)])]) { const n = _kebab(k); if (!ICONS[n]) ICONS[n] = C }
 
 // The full pool the icon PICKER offers (curated project marks + the extended set).
-export const PICKER_ICONS = Array.from(new Set([...PROJECT_ICONS, ...Object.keys(_EXTRA).map(_kebab), ...LATER.map(_kebab)])).sort()
+export const PICKER_ICONS = Array.from(new Set([...PROJECT_ICONS, ...Object.keys(_EXTRA).map(_kebab), ...LATER.map(_kebab), 'jungwoo', 'soomi', 'tony'])).sort()
 
 /**
  * searchIcons — filter a list of icon names by a query, the way phosphoricons.com
@@ -342,6 +342,55 @@ ICONS['file-hwpx'] = customIcon({
     <path d="M212,160l32,48M244,160l-32,48" fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" />
   </>,
 }, 'FileHwpx')
+
+/** jungwoo's own face, on Phosphor's grid: clear glasses and a three-strand fringe in the line weights, dark
+ *  sunglasses in fill. Drawn by hand (no Phosphor original); pickable, but never dealt to anybody (Avatar.jsx). */
+const JW_HAIR = 'M46,122C22,104 18,66 48,48C68,20 118,10 146,28C190,24 230,54 228,88C227,104 222,114 212,122'
+const JW_FRINGE = 'L202,120V78C199,90 191,99 178,103C180,90 176,78 167,67C160,86 147,100 129,106C132,93 128,81 119,71C111,89 97,100 79,106C82,94 78,86 71,80C67,87 61,93 54,97V121Z'
+const JW_FRINGE_FILL = 'H194V92C193,100 191,106 187,110C189,100 187,90 181,82C176,96 168,107 156,112C158,101 156,91 150,83C145,99 135,110 121,115C124,104 123,94 117,86C110,102 97,113 81,118C85,109 85,101 82,93C77,105 70,113 62,117V122Z'
+ICONS.jungwoo = strokeIcon((w, weight) => {
+  const fill = weight === 'fill', solid = { fill: 'currentColor', strokeWidth: 4 }
+  return (
+    <g transform="rotate(-8 128 128)" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
+      {fill && <path d={JW_HAIR + JW_FRINGE_FILL} fill="currentColor" stroke="none" />}
+      {weight === 'duotone' && <path d={JW_HAIR + JW_FRINGE} fill="currentColor" stroke="none" opacity="0.2" />}
+      <path d={fill ? JW_HAIR : JW_HAIR + JW_FRINGE} />
+      <path d="M54,118v26c0,46 32,80 74,80s74,-34 74,-80v-26" />
+      <path d="M54,136c-22,-6 -22,28 2,26M202,136c22,-6 22,28 -2,26" fill={w > 12 ? 'currentColor' : 'none'} />
+      {fill ? <>
+        <path d="M56,138H200" strokeWidth="10" />
+        <path d="M90,128h12a19,19,0,0,1,19,19v4a19,19,0,0,1,-19,19h-12a19,19,0,0,1,-19,-19v-4a19,19,0,0,1,19,-19ZM154,128h12a19,19,0,0,1,19,19v4a19,19,0,0,1,-19,19h-12a19,19,0,0,1,-19,-19v-4a19,19,0,0,1,19,-19Z" {...solid} />
+      </> : <path d="M90,128h10a18,18,0,0,1,18,18v4a18,18,0,0,1,-18,18h-10a18,18,0,0,1,-18,-18v-4a18,18,0,0,1,18,-18ZM156,128h10a18,18,0,0,1,18,18v4a18,18,0,0,1,-18,18h-10a18,18,0,0,1,-18,-18v-4a18,18,0,0,1,18,-18ZM56,139L72,143M118,143q10,-6 20,0M184,143L200,139" strokeWidth={Math.min(w, 12)} />}
+      <path d="M98,184C116,190 140,190 158,184C156,210 100,210 98,184Z" {...(w > 8 ? solid : { strokeWidth: 6 })} />
+    </g>
+  )
+}, 'Jungwoo')
+ICONS.jungwoo.face = true
+/** tony: parted hair swept both ways, round glasses, a smile that shows the teeth. Drawn by hand like jungwoo. */
+const TONY_HAIR = 'M48,134C24,106 24,58 62,36C84,22 106,26 116,44C138,14 190,20 212,52C230,80 226,110 208,134L202,130C202,112 196,100 184,94C156,92 130,82 116,62C108,84 92,98 70,104C60,110 54,118 54,130Z'
+ICONS.tony = strokeIcon((w, weight) => (
+  <g transform="rotate(5 128 128)" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
+    {weight === 'duotone' && <path d={TONY_HAIR} fill="currentColor" stroke="none" opacity="0.2" />}
+    <path d={TONY_HAIR} fill={weight === 'fill' ? 'currentColor' : 'none'} />
+    <path d="M54,126v18c0,46 32,82 74,82s74,-36 74,-82v-18" />
+    <path d="M54,138c-22,-6 -22,28 2,26M202,138c22,-6 22,28 -2,26" fill={w > 12 ? 'currentColor' : 'none'} />
+    <path d="M73,144a23,23,0,1,0,46,0a23,23,0,1,0,-46,0ZM137,144a23,23,0,1,0,46,0a23,23,0,1,0,-46,0ZM119,141q9.0,-7 18,0M56,137L73,141M200,137L183,141" strokeWidth={Math.min(w, 10)} />
+    <path d="M98,184C116,190 140,190 158,184C156,212 100,212 98,184Z" strokeWidth={Math.min(w, 9)} />
+  </g>
+), 'Tony')
+ICONS.tony.face = true
+/** soomi: a blunt bob with a two-strand fringe, squarish glasses, a small smile. The face is one line from fringe to
+ *  fringe; in fill it starts inside the solid hair, so no round end shows. Drawn by hand like jungwoo. */
+const SOOMI_HAIR = 'M78.25,199L36,205Q25,206 26,195C29,166 25,136 28,108C34,52 74,20 128,20S222,52 228,108C231,136 227,166 230,195Q231,206 220,205L177.75,199C189.5,187 196,170 196,150V110C186,103 177,90 172,74C169,90 160,101 148,108C149,96 144,86 135,77C130,93 120,104 107,110C108,99 103,90 95,83C88,97 77,107 60,110V150C60,170 66.5,187 78.25,199Z'
+ICONS.soomi = strokeIcon((w, weight) => (
+  <g fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
+    {weight === 'duotone' && <path d={SOOMI_HAIR} fill="currentColor" stroke="none" opacity="0.2" />}
+    <path d={SOOMI_HAIR} {...(weight === 'fill' && { fill: 'currentColor', strokeWidth: 6 })} />
+    <path d={weight === 'fill' ? 'M196,90V150C196,190 170,218 128,218S60,190 60,150V90' : 'M196,110V150C196,190 170,218 128,218S60,190 60,150V110'} />
+    <path d="M116,187q12,10 24,0M89,127h18a14,14,0,0,1,14,14v12a14,14,0,0,1,-14,14h-18a14,14,0,0,1,-14,-14v-12a14,14,0,0,1,14,-14ZM149,127h18a14,14,0,0,1,14,14v12a14,14,0,0,1,-14,14h-18a14,14,0,0,1,-14,-14v-12a14,14,0,0,1,14,-14ZM121,143q7,-5 14,0M61,141L75,143M195,141L181,143" strokeWidth={Math.min(w, 10)} />
+  </g>
+), 'Soomi')
+ICONS.soomi.face = true
 
 /** `txt:AB` → the text a letter icon shows (A–Z, 0–9, 1–4 of them), else "". */
 export const iconText = (name) => (typeof name === 'string' && name.startsWith('txt:')
